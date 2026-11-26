@@ -58,7 +58,8 @@
     "journey": "Tafiyar",
     "about": "Game da mu",
     "presentation": "Gabatarwa",
-    "reglement": "Ƙa'idoji"
+    "reglement": "Ƙa'idoji",
+    "results": "Sakamako"
   },
   "gallery": {
     "eyebrow": "Fagen aiki",
@@ -134,8 +135,8 @@
   },
   "challenges": {
     "eyebrow": "Jigogi",
-    "title": "Ƙalubale tara, uku za a zaɓa",
-    "subtitle": "An gabatar da ƙalubale tara ga kwamitin fasaha na RECA, wanda zai zaɓi uku a mafi yawa don wannan bugu. Sahihancin bayanai jigo ne da ya shafi dukkan ƙalubalen.",
+    "title": "Ƙalubale biyar da aka zaɓa",
+    "subtitle": "Kwamitin fasaha na RECA ya zaɓi ƙalubale biyar don wannan bugu, waɗanda suka ƙunshi fuskoki biyu na ƙalubalen: na dijital da sabbin fasahohin aikin gona.",
     "items": {
       "agroecology": {
         "title": "Noma mai kiyaye muhalli",
@@ -172,6 +173,10 @@
       "reliability": {
         "title": "Sahihancin bayanai",
         "description": "Jigo da ya shafi dukkan ƙalubalen: tantance tushen bayanai, sabunta su da yaƙar bayanan ƙarya domin yanke shawarar noma bisa ingantattun bayanai."
+      },
+      "pastoral": {
+        "title": "Kiwo",
+        "description": "Sanar da makiyaya masu motsi: wuraren kiwo, maɓuɓɓugar ruwa, hanyoyin ƙaura da kasuwannin dabbobi."
       }
     }
   },
@@ -211,7 +216,8 @@
       "students": "Ɗalibai a fannin kwamfuta, noma, ƙididdiga, gudanarwa",
       "startups": "Masu mallakar hanyoyin dijital, sabbin kamfanoni, masu haɓaka",
       "agronomists": "Masana noma, mashawarta noma, ma'aikatan CRA",
-      "coops": "Wakilan ƙungiyoyin manoma da haɗin kai"
+      "coops": "Wakilan ƙungiyoyin manoma da haɗin kai",
+      "agritech": "Masu sana'a da bita na kera kayan aikin gona, da fasaha"
     }
   },
   "jury": {
@@ -277,7 +283,8 @@
       "rules_required": "Dole ne ka amince da ƙa'idoji.",
       "email_taken": "Akwai asusu da wannan imel ɗin.",
       "invalid_credentials": "Imel ko kalmar sirri ba daidai ba.",
-      "not_verified": "Ba a tabbatar da imel ɗinka ba tukuna. Duba akwatin saƙonninka."
+      "not_verified": "Ba a tabbatar da imel ɗinka ba tukuna. Duba akwatin saƙonninka.",
+      "too_many": "Yawan ƙoƙari. Sake gwadawa bayan ɗan lokaci."
     },
     "register": {
       "title": "Buɗe asusu",
@@ -517,7 +524,10 @@
         "confirm": "Duba karanta ƙa'idoji da tabbatarwa.",
         "incomplete": "Cika sunan aikin, ƙalubale da aƙalla membobi 2.",
         "locked": "An riga an gabatar da bukata.",
-        "project_name_short": "Shigar da sunan aikin."
+        "project_name_short": "Shigar da sunan aikin.",
+        "closed": "An rufe karɓar buƙatu.",
+        "not_open": "Ba a buɗe karɓar buƙatu ba tukuna.",
+        "quota": "An cika kason buƙatun yankinku."
       }
     }
   },
@@ -661,7 +671,8 @@
     "count": "Bayanai {n}",
     "purge": "Share",
     "confirm": "Tabbatar",
-    "cancel": "Soke"
+    "cancel": "Soke",
+    "eliminatory": "Mai kawarwa"
   },
   "admin": {
     "menu": "Gudanarwa",
@@ -786,7 +797,8 @@
     "navUsers": "Gudanar da masu amfani",
     "auditorSpace": "Mai dubawa (karantawa kawai)",
     "unanswered": "Ba a bayar ba",
-    "beneficiaryHint": "Adadin aikace-aikace bisa rukunin masu amfana, har da daftari. Ana iya zaɓar rukuni fiye da ɗaya."
+    "beneficiaryHint": "Adadin aikace-aikace bisa rukunin masu amfana, har da daftari. Ana iya zaɓar rukuni fiye da ɗaya.",
+    "quotaEnforce": "Hana gabatarwa idan an cimma manufar yanki (ƙayyadadden iyaka)"
   },
   "juryAdmin": {
     "eyebrow": "Gudanarwa",
@@ -827,6 +839,29 @@
     "publishHint": "Ƙungiyoyin da aka duba za su zama Waɗanda suka yi nasara, sauran za su kasance Finalists. Wannan aikin na bayyana ga 'yan takarar da aka sanar.",
     "publish": "Buga sakamako",
     "confirmPublish": "Tabbatar da bugawa",
-    "cancel": "Soke"
+    "cancel": "Soke",
+    "eliminated": "An kawar"
+  },
+  "resultats": {
+    "eyebrow": "Sakamako",
+    "title": "Sakamakon ƙalubale",
+    "subtitle": "Gano ƙungiyoyin da suka yi nasara da finalists ta ƙalubale.",
+    "notYetTitle": "Sakamako na zuwa",
+    "notYet": "Ba a buga sakamako ba tukuna. Dawo nan ba da jimawa ba.",
+    "noChallenge": "Sauran",
+    "winner": "Wanda ya yi nasara",
+    "finalist": "Finalist",
+    "empty": "Babu sakamakon da za a nuna."
+  },
+  "prizes": {
+    "title": "Kyaututtuka na musamman",
+    "hint": "Kyaututtuka masu ratsa fannoni, ana iya haɗa su da ƙalubale.",
+    "items": {
+      "FRUGALITY": "Kyautar tanadi",
+      "GENDER": "Kyautar jinsi da haɗa kai",
+      "YOUTH": "Kyautar matasa da aikin yi na karkara",
+      "LANGUAGES": "Kyautar harsunan ƙasa",
+      "AGRITECH": "Kyautar fasahar aikin gona da ta dace"
+    }
   }
 }

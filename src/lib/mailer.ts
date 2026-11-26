@@ -64,6 +64,34 @@ async function deliver(to: string, subject: string, html: string): Promise<MailR
   }
 }
 
+// Exécute une série d'envois d'emails en parallèle borné (robuste aux échecs).
+// Chaque `task` renvoie un MailResult ; on agrège succès/échecs sans jamais lever.
+export async function runMailBatch(
+  tasks: Array<() => Promise<MailResult>>,
+  concurrency = 5,
+): Promise<{ sent: number; failed: number; total: number }> {
+  let sent = 0;
+  let failed = 0;
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < tasks.length) {
+      const i = cursor++;
+      try {
+        const res = await tasks[i]();
+        if (res.ok) sent += 1;
+        else failed += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(concurrency, tasks.length) }, worker);
+  await Promise.all(workers);
+  return { sent, failed, total: tasks.length };
+}
+
 type SendResult = { sent: boolean; devLink?: string };
 
 // Email de vérification. Ne casse jamais l'inscription : en cas d'échec ou
@@ -96,6 +124,51 @@ export function sendTestEmail(to: string): Promise<MailResult> {
 type Locale = "fr" | "en" | "ha";
 function loc(l?: string | null): Locale {
   return l === "en" || l === "ha" ? l : "fr";
+}
+
+// Relance d'un brouillon non déposé, à l'approche de la clôture (best-effort).
+const REMINDER_TEXT: Record<Locale, { subject: string; heading: string; body: (d: number) => string; cta: string }> = {
+  fr: {
+    subject: "CINOVA — Votre candidature n'est pas encore déposée",
+    heading: "Pensez à déposer votre candidature",
+    body: (d) => `Il vous reste ${d} jour(s) pour finaliser et déposer votre candidature avant la clôture.`,
+    cta: "Terminer ma candidature",
+  },
+  en: {
+    subject: "CINOVA — Your application is not submitted yet",
+    heading: "Remember to submit your application",
+    body: (d) => `You have ${d} day(s) left to complete and submit your application before the deadline.`,
+    cta: "Finish my application",
+  },
+  ha: {
+    subject: "CINOVA — Ba a gabatar da buƙatarku ba tukuna",
+    heading: "Ku tuna da gabatar da buƙatarku",
+    body: (d) => `Kuna da sauran kwana ${d} don kammalawa da gabatar da buƙatarku kafin ƙarshen lokaci.`,
+    cta: "Kammala buƙata ta",
+  },
+};
+
+export async function sendDraftReminderEmail(
+  to: string,
+  name: string | null,
+  daysLeft: number,
+  appUrl: string,
+  locale?: string | null,
+): Promise<MailResult> {
+  const c = REMINDER_TEXT[loc(locale)];
+  const hello = name ? `Bonjour ${name},` : "Bonjour,";
+  return deliver(
+    to,
+    c.subject,
+    emailShell(
+      `<p>${hello}</p>
+       <h2 style="font-size:18px;color:#123a24;margin:8px 0">${escapeHtml(c.heading)}</h2>
+       <p>${escapeHtml(c.body(daysLeft))}</p>
+       <p style="text-align:center;margin:24px 0">
+         <a href="${appUrl}" style="background:#2e7d46;color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font-weight:bold">${escapeHtml(c.cta)}</a>
+       </p>`,
+    ),
+  );
 }
 
 type StatusContent = { subject: string; heading: string; body: string };

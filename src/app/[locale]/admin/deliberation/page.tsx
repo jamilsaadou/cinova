@@ -85,7 +85,7 @@ export default async function DeliberationPage({
                     </thead>
                     <tbody className="divide-y divide-sand bg-cream-50">
                       {g.teams.map((tm) => (
-                        <tr key={tm.id} className={`align-middle ${tm.vetoed ? "opacity-70" : ""}`}>
+                        <tr key={tm.id} className={`align-middle ${tm.vetoed || tm.eliminated ? "opacity-70" : ""}`}>
                           <td className="px-4 py-3">
                             <input
                               type="checkbox"
@@ -100,6 +100,11 @@ export default async function DeliberationPage({
                             {tm.vetoed && (
                               <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-600">
                                 <IconShield className="h-3 w-3" /> {t("veto")}
+                              </span>
+                            )}
+                            {tm.eliminated && (
+                              <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-600">
+                                {t("eliminated")}
                               </span>
                             )}
                           </td>

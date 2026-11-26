@@ -88,6 +88,7 @@ test('session privileges follow current database role and account activation', a
     '@auth/prisma-adapter':{PrismaAdapter:()=>({})},
     '@/lib/prisma':{prisma:{user:{findUnique:async()=>current}}},
     '@/lib/audit':{logEvent:async()=>{}},
+    '@/lib/rate-limit':{checkRateLimit:()=>({allowed:true}),rateLimit:()=>({allowed:true}),clearRateLimit:()=>{}},
   });
   const token=await config.callbacks.jwt({token:{id:'account',role:'ADMIN'}});
   assert.equal(token.role,'AUDITOR');

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -21,6 +22,7 @@ export function Footer() {
             <li><a href="#challenge" className="hover:text-white">{t("nav.challenge")}</a></li>
             <li><a href="#challenges" className="hover:text-white">{t("nav.challenges")}</a></li>
             <li><a href="#journey" className="hover:text-white">{t("nav.journey")}</a></li>
+            <li><Link href="/resultats" className="hover:text-white">{t("nav.results")}</Link></li>
             <li><a href="#about" className="hover:text-white">{t("nav.about")}</a></li>
           </ul>
         </div>

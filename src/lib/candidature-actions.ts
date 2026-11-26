@@ -15,6 +15,7 @@ import {
   ApplicationStatus,
 } from "@prisma/client";
 import { BENEFICIARY_KEYS, HEARD_ABOUT_KEYS } from "@/lib/candidature-options";
+import { applicationWindowState } from "@/lib/candidature";
 import { logEvent } from "@/lib/audit";
 import { sendSubmissionReceiptEmail } from "@/lib/mailer";
 
@@ -353,10 +354,39 @@ export async function submitCandidatureAction(formData: FormData) {
     redirect(`/${locale}/espace/projet?error=confirm`);
   }
 
+  // Fenêtre de candidature : refuse un dépôt hors période (avant ouverture / après clôture).
+  const edition = await prisma.edition.findFirst({
+    where: { isActive: true },
+    orderBy: { year: "desc" },
+    select: { applicationsOpenAt: true, applicationsCloseAt: true },
+  });
+  const windowState = applicationWindowState(edition);
+  if (windowState !== "open") {
+    redirect(`/${locale}/espace/projet?error=${windowState === "before" ? "not_open" : "closed"}`);
+  }
+
   const team = await prisma.team.findFirst({
     where: { leaderId: userId },
     include: { members: true, leader: { select: { email: true, name: true, locale: true } } },
   });
+
+  // Quota régional en plafond dur (optionnel) : bloque si l'objectif de la région est atteint.
+  if (team?.region) {
+    const [enforce, targetRow] = await Promise.all([
+      prisma.setting.findUnique({ where: { key: "quota_enforce" } }),
+      prisma.setting.findUnique({ where: { key: "quota_region_target" } }),
+    ]);
+    const target = Math.max(0, Number(targetRow?.value ?? 0) || 0);
+    if (enforce?.value === "1" && target > 0) {
+      const regionCount = await prisma.team.count({
+        where: { region: team.region, status: { not: ApplicationStatus.DRAFT } },
+      });
+      if (regionCount >= target) {
+        redirect(`/${locale}/espace/projet?error=quota`);
+      }
+    }
+  }
+
   if (
     team &&
     team.status === ApplicationStatus.DRAFT &&

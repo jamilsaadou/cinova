@@ -2,7 +2,7 @@ import { requireAdmin } from "@/lib/admin";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
-import { getSmtpSettings, getEditionForSettings, getAllCriteria, getQuotaTarget } from "@/lib/settings";
+import { getSmtpSettings, getEditionForSettings, getAllCriteria, getQuotaTarget, getQuotaEnforce } from "@/lib/settings";
 import {
   saveEditionAction,
   saveSmtpAction,
@@ -39,11 +39,12 @@ export default async function ParametresPage({
   await requireAdmin();
   const sp = await searchParams;
 
-  const [edition, smtp, criteria, quotaTarget, logsCount, visitsCount] = await Promise.all([
+  const [edition, smtp, criteria, quotaTarget, quotaEnforce, logsCount, visitsCount] = await Promise.all([
     getEditionForSettings(),
     getSmtpSettings(),
     getAllCriteria(),
     getQuotaTarget(),
+    getQuotaEnforce(),
     prisma.auditLog.count(),
     prisma.pageView.count(),
   ]);
@@ -126,12 +127,18 @@ export default async function ParametresPage({
       {/* Quota régional */}
       <Reveal delay={120} className="mt-6">
         <Section title={ta("quotaTitle")} subtitle={ta("quotaSubtitle")}>
-          <form action={saveQuotaAction} className="flex flex-wrap items-end gap-3">
+          <form action={saveQuotaAction} className="space-y-4">
             <input type="hidden" name="locale" value={locale} />
-            <Field label={ta("quotaTargetField")}>
-              <input name="target" type="number" min={0} defaultValue={quotaTarget} className={`${inputCls} w-40`} />
-            </Field>
-            <button className={btn}>{ta("saveQuota")}</button>
+            <div className="flex flex-wrap items-end gap-3">
+              <Field label={ta("quotaTargetField")}>
+                <input name="target" type="number" min={0} defaultValue={quotaTarget} className={`${inputCls} w-40`} />
+              </Field>
+              <button className={btn}>{ta("saveQuota")}</button>
+            </div>
+            <label className="flex items-center gap-2.5 text-sm text-ink/85">
+              <input type="checkbox" name="enforce" defaultChecked={quotaEnforce} className="h-4 w-4 accent-green" />
+              {ta("quotaEnforce")}
+            </label>
           </form>
         </Section>
       </Reveal>
@@ -165,6 +172,10 @@ export default async function ParametresPage({
                     <input type="checkbox" name="isActive" defaultChecked={c.isActive} className="h-4 w-4 accent-green" />
                     {t("active")}
                   </label>
+                  <label className="flex items-center gap-2 pb-2.5 text-xs text-ink/85">
+                    <input type="checkbox" name="isEliminatory" defaultChecked={c.isEliminatory} className="h-4 w-4 accent-green" />
+                    {t("eliminatory")}
+                  </label>
                   <button className="rounded-full bg-forest-700 px-4 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-forest">
                     {t("save")}
                   </button>
@@ -194,6 +205,10 @@ export default async function ParametresPage({
               <input name="maxScore" type="number" defaultValue={5} className={inputCls} />
             </div>
             <input type="hidden" name="isActive" value="on" />
+            <label className="flex items-center gap-2 pb-2.5 text-xs text-ink/85">
+              <input type="checkbox" name="isEliminatory" className="h-4 w-4 accent-green" />
+              {t("eliminatory")}
+            </label>
             <button className={btn}>{t("addCriterion")}</button>
           </form>
         </Section>

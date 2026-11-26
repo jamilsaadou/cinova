@@ -238,6 +238,9 @@ model Team {
   reviewNote String?   @db.Text // Retour motivé
   reviewedAt DateTime?
 
+  // Prix spéciaux attribués (codes séparés par des virgules : FRUGALITY, GENDER, YOUTH, LANGUAGES, AGRITECH)
+  specialPrizes String?
+
   submittedAt DateTime?
   createdAt   DateTime           @default(now())
   updatedAt   DateTime           @updatedAt
@@ -331,6 +334,8 @@ model Criterion {
   maxScore    Int         @default(5)
   order       Int         @default(0)
   isActive    Boolean     @default(true)
+  // Critère éliminatoire (« adéquation au fil rouge ») : une note nulle écarte la candidature.
+  isEliminatory Boolean   @default(false)
 
   scores Score[]
 }

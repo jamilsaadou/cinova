@@ -8,7 +8,17 @@ import { prisma } from "@/lib/prisma";
 import { signIn } from "@/auth";
 import { sendVerificationEmail } from "@/lib/mailer";
 import { logEvent } from "@/lib/audit";
+import { rateLimit } from "@/lib/rate-limit";
 import { NigerRegion } from "@prisma/client";
+
+// Anti-abus : au plus 6 inscriptions par IP et par heure.
+const REGISTER_LIMIT = { max: 6, windowMs: 60 * 60 * 1000 };
+
+async function clientIp(): Promise<string> {
+  const h = await headers();
+  const fwd = h.get("x-forwarded-for");
+  return (fwd ? fwd.split(",")[0] : h.get("x-real-ip"))?.trim() || "unknown";
+}
 
 const LOCALES = ["fr", "en", "ha"] as const;
 function safeLocale(v: FormDataEntryValue | null): string {
@@ -55,6 +65,12 @@ export async function registerAction(
   formData: FormData,
 ): Promise<RegisterState> {
   const locale = safeLocale(formData.get("locale"));
+
+  // Limitation du nombre d'inscriptions par IP.
+  if (!rateLimit(`register:${await clientIp()}`, REGISTER_LIMIT).allowed) {
+    return { status: "error", error: "too_many" };
+  }
+
   const parsed = registerSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),

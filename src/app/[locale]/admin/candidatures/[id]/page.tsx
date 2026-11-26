@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireBackoffice, getTeamForAdmin } from "@/lib/admin";
 import { getTeamScores } from "@/lib/jury";
 import { CHALLENGE_CODE_TO_KEY } from "@/lib/candidature";
+import { PRIZE_CODES, parsePrizes } from "@/lib/prizes";
 import {
   setTeamStatusAction,
   deleteCandidatureAction,
@@ -43,6 +44,8 @@ export default async function CandidatureDetail({
   const tCh = await getTranslations("challenges");
   const tGenders = await getTranslations("genders");
   const tRoles = await getTranslations("memberRoles");
+  const tPrizes = await getTranslations("prizes");
+  const currentPrizes = parsePrizes(team.specialPrizes);
   const tBen = await getTranslations("beneficiaries");
   const tHeard = await getTranslations("heardAbout");
   const tm = await getTranslations("espace.membres");
@@ -240,6 +243,24 @@ export default async function CandidatureDetail({
                     placeholder={t("reviewNotePlaceholder")}
                     className="w-full rounded-xl border border-cream-100/25 bg-forest-700/60 px-4 py-2.5 text-sm text-cream-50 outline-none placeholder:text-cream-100/40"
                   />
+                </div>
+                <div>
+                  <p className="mb-1.5 text-sm font-medium text-cream-100/90">{tPrizes("title")}</p>
+                  <p className="mb-2 text-xs text-cream-100/60">{tPrizes("hint")}</p>
+                  <div className="grid gap-1.5 sm:grid-cols-2">
+                    {PRIZE_CODES.map((code) => (
+                      <label key={code} className="flex items-center gap-2 text-sm text-cream-100/85">
+                        <input
+                          type="checkbox"
+                          name="prizes"
+                          value={code}
+                          defaultChecked={currentPrizes.includes(code)}
+                          className="h-4 w-4 accent-accent"
+                        />
+                        {tPrizes(`items.${code}`)}
+                      </label>
+                    ))}
+                  </div>
                 </div>
                 <label className="flex items-center gap-2.5 text-sm text-cream-100/90">
                   <input type="checkbox" name="notify" defaultChecked className="h-4 w-4 accent-accent" />

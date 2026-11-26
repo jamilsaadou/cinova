@@ -2,6 +2,28 @@ import { prisma } from "@/lib/prisma";
 
 // Fonctions de lecture (utilisables dans les Server Components).
 
+// État de la fenêtre de candidature d'une édition.
+// Sans dates renseignées, la candidature est réputée ouverte (compat.).
+export type WindowState = "before" | "open" | "after";
+
+export function applicationWindowState(
+  edition: { applicationsOpenAt?: Date | null; applicationsCloseAt?: Date | null } | null,
+  now: Date = new Date(),
+): WindowState {
+  if (!edition) return "open";
+  const t = now.getTime();
+  if (edition.applicationsOpenAt && t < edition.applicationsOpenAt.getTime()) return "before";
+  if (edition.applicationsCloseAt && t > edition.applicationsCloseAt.getTime()) return "after";
+  return "open";
+}
+
+export function isApplicationWindowOpen(
+  edition: { applicationsOpenAt?: Date | null; applicationsCloseAt?: Date | null } | null,
+  now: Date = new Date(),
+): boolean {
+  return applicationWindowState(edition, now) === "open";
+}
+
 export function getActiveEdition() {
   return prisma.edition.findFirst({
     where: { isActive: true },
@@ -68,5 +90,6 @@ export const CHALLENGE_CODE_TO_KEY: Record<string, string> = {
   WARRANTAGE: "warrantage",
   COOP: "cooperatives",
   SOIL: "soil",
+  PASTORAL: "pastoral",
   RELIABILITY: "reliability",
 };

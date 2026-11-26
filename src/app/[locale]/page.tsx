@@ -8,16 +8,10 @@ import { Reveal } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
 import { Photo } from "@/components/Photo";
 import { photos, galleryPhotos } from "@/lib/images";
-import { getPublicStats } from "@/lib/analytics";
-import { Donut, CHART_COLORS } from "@/components/charts";
 import {
-  IconShield,
   IconAlert,
-  IconMarket,
-  IconInputs,
-  IconWarehouse,
+  IconMap,
   IconCooperative,
-  IconAdvisory,
   IconSoil,
   IconPhone,
   IconSignal,
@@ -44,7 +38,6 @@ export default async function HomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const publicStats = await getPublicStats();
 
   return (
     <>
@@ -56,7 +49,6 @@ export default async function HomePage({
         <Tracks />
         <Challenges />
         <Journey />
-        <LiveStats stats={publicStats} />
         <Gallery />
         <Audience />
         <Jury />
@@ -65,99 +57,6 @@ export default async function HomePage({
       </main>
       <Footer />
     </>
-  );
-}
-
-/* ─────────────────────── Chiffres du challenge ─────────────────────── */
-function LiveStats({
-  stats,
-}: {
-  stats: {
-    candidatures: number;
-    regions: number;
-    participants: number;
-    byTrack: Record<string, number>;
-    byChallenge: Record<string, number>;
-  };
-}) {
-  const t = useTranslations("liveStats");
-  const tc = useTranslations("challenges");
-  const tt = useTranslations("tracks");
-
-  const codeToKey: Record<string, string> = {
-    ALERT: "alert", MARKET: "market", INPUTS: "inputs", WARRANTAGE: "warrantage",
-    COOP: "cooperatives", ADVISORY: "advisory", SOIL: "soil", AGROECOLOGY: "agroecology", RELIABILITY: "reliability",
-  };
-  const topChallenges = Object.entries(stats.byChallenge)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
-    .map(([code, value]) => ({ label: tc(`items.${codeToKey[code] ?? "alert"}.title`), value }));
-  const maxCh = Math.max(1, ...topChallenges.map((c) => c.value));
-
-  const trackSegments = [
-    { label: tt("creation.title"), value: stats.byTrack.CREATION ?? 0, color: CHART_COLORS[0] },
-    { label: tt("adaptation.title"), value: stats.byTrack.ADAPTATION ?? 0, color: CHART_COLORS[1] },
-  ];
-
-  const kpis = [
-    { value: stats.candidatures, label: t("candidatures") },
-    { value: stats.regions, label: t("regions") },
-    { value: stats.participants, label: t("participants") },
-  ];
-
-  return (
-    <section className="bg-cream-50">
-      <div className="mx-auto max-w-6xl px-5 py-20">
-        <Reveal className="max-w-2xl">
-          <SectionEyebrow>{t("eyebrow")}</SectionEyebrow>
-          <h2 className="font-display mt-3 text-3xl font-bold text-forest sm:text-4xl">{t("title")}</h2>
-          <p className="mt-4 leading-relaxed text-muted">{t("subtitle")}</p>
-        </Reveal>
-
-        <Reveal delay={80} className="mt-10 grid gap-4 sm:grid-cols-3">
-          {kpis.map((k, i) => (
-            <div key={i} className="rounded-2xl border border-sand bg-cream p-7 text-center">
-              <p className="font-display text-4xl font-bold text-green">
-                <Counter to={k.value} />
-              </p>
-              <p className="mt-1 text-sm text-muted">{k.label}</p>
-            </div>
-          ))}
-        </Reveal>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Reveal variant="scale">
-            <div className="h-full rounded-2xl border border-sand bg-cream p-7">
-              <h3 className="font-display text-sm font-semibold text-forest-700">{t("tracksTitle")}</h3>
-              <div className="mt-4">
-                <Donut segments={trackSegments} centerLabel={t("candidatures")} />
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal variant="scale" delay={80}>
-            <div className="h-full rounded-2xl border border-sand bg-cream p-7">
-              <h3 className="font-display text-sm font-semibold text-forest-700">{t("challengesTitle")}</h3>
-              {topChallenges.length > 0 ? (
-                <ul className="mt-4 space-y-2.5">
-                  {topChallenges.map((c, i) => (
-                    <li key={i} className="flex items-center gap-3 text-sm">
-                      <span className="w-40 flex-none truncate text-ink/85">{c.label}</span>
-                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-sand">
-                        <span className="block h-full rounded-full bg-green" style={{ width: `${(c.value / maxCh) * 100}%` }} />
-                      </span>
-                      <span className="w-6 flex-none text-right font-semibold text-forest-700">{c.value}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-4 text-sm text-muted">—</p>
-              )}
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -402,16 +301,13 @@ function Tracks() {
 /* ─────────────────────── Les défis ─────────────────────── */
 function Challenges() {
   const t = useTranslations("challenges");
+  // Cinq défis retenus par le comité technique (note conceptuelle actualisée).
   const items = [
-    { key: "agroecology", Icon: IconSprout },
-    { key: "advisory", Icon: IconAdvisory },
     { key: "alert", Icon: IconAlert },
-    { key: "market", Icon: IconMarket },
-    { key: "inputs", Icon: IconInputs },
-    { key: "warrantage", Icon: IconWarehouse },
     { key: "cooperatives", Icon: IconCooperative },
     { key: "soil", Icon: IconSoil },
-    { key: "reliability", Icon: IconShield },
+    { key: "pastoral", Icon: IconMap },
+    { key: "agroecology", Icon: IconSprout },
   ] as const;
 
   return (
@@ -545,7 +441,7 @@ function Gallery() {
 /* ─────────────────────── Public cible ─────────────────────── */
 function Audience() {
   const t = useTranslations("audience");
-  const items = ["devs", "students", "startups", "agronomists", "coops"] as const;
+  const items = ["devs", "agritech", "students", "startups", "agronomists", "coops"] as const;
 
   return (
     <section id="about" className="scroll-mt-20 bg-cream">

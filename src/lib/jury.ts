@@ -139,6 +139,12 @@ export async function getTeamScores(teamId: string) {
     }),
   ]);
   const critById = new Map(criteria.map((c) => [c.id, c]));
+  const eliminatoryIds = new Set(criteria.filter((c) => c.isEliminatory).map((c) => c.id));
+
+  // Critère éliminatoire : une note nulle sur ce critère écarte la candidature.
+  const eliminated = evaluations.some((ev) =>
+    ev.scores.some((s) => eliminatoryIds.has(s.criterionId) && s.value === 0),
+  );
 
   let avg: number | null = null;
   if (evaluations.length > 0) {
@@ -159,6 +165,7 @@ export async function getTeamScores(teamId: string) {
     avg,
     count: evaluations.length,
     vetoed,
+    eliminated,
     evaluations: evaluations.map((e) => ({
       id: e.id,
       jury: e.jury.name ?? e.jury.email,

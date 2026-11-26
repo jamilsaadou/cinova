@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { logEvent } from "@/lib/audit";
-import { sendStatusEmail } from "@/lib/mailer";
+import { sendStatusEmail, runMailBatch } from "@/lib/mailer";
+import { serializePrizes } from "@/lib/prizes";
 import { ApplicationStatus } from "@prisma/client";
 
 // Statuts pour lesquels une notification au candidat a du sens.
@@ -37,6 +38,7 @@ export async function setTeamStatusAction(formData: FormData) {
   const statusRaw = String(formData.get("status") || "");
   const reviewNote = String(formData.get("reviewNote") || "").trim() || null;
   const notify = formData.get("notify") === "on";
+  const specialPrizes = serializePrizes(formData.getAll("prizes").map(String));
 
   if (teamId && statusRaw in ApplicationStatus) {
     const before = await prisma.team.findUnique({
@@ -53,6 +55,7 @@ export async function setTeamStatusAction(formData: FormData) {
         status: statusRaw as ApplicationStatus,
         reviewNote,
         reviewedAt: new Date(),
+        specialPrizes,
       },
     });
     if (before && before.status !== statusRaw) {
@@ -108,19 +111,9 @@ export async function bulkSetStatusAction(formData: FormData) {
       where: { id: { in: teamIds } },
       data: { status: statusRaw as ApplicationStatus, reviewNote, reviewedAt: new Date() },
     });
-    for (const t of teams) {
-      if (t.status === statusRaw) continue;
-      let emailed = false;
-      if (notify && t.leader?.email && NOTIFY_STATUSES.has(statusRaw)) {
-        const res = await sendStatusEmail(
-          t.leader.email,
-          t.leader.name,
-          statusRaw,
-          reviewNote,
-          t.leader.locale,
-        );
-        emailed = res.ok;
-      }
+
+    const changed = teams.filter((t) => t.status !== statusRaw);
+    for (const t of changed) {
       await logEvent({
         action: "STATUS_CHANGE",
         actorEmail: admin.email,
@@ -128,9 +121,29 @@ export async function bulkSetStatusAction(formData: FormData) {
         targetType: "TEAM",
         targetId: t.id,
         message: `${t.name || "(sans titre)"} : ${t.status} → ${statusRaw} (masse)`,
-        meta: { from: t.status, to: statusRaw, note: reviewNote, emailed, bulk: true },
+        meta: { from: t.status, to: statusRaw, note: reviewNote, bulk: true },
       });
     }
+
+    // Notifications en lot (parallélisées et résilientes aux échecs).
+    if (notify && NOTIFY_STATUSES.has(statusRaw)) {
+      const tasks = changed
+        .filter((t) => t.leader?.email)
+        .map((t) => () =>
+          sendStatusEmail(t.leader!.email!, t.leader!.name, statusRaw, reviewNote, t.leader!.locale),
+        );
+      if (tasks.length > 0) {
+        const batch = await runMailBatch(tasks);
+        await logEvent({
+          action: "STATUS_CHANGE",
+          actorEmail: admin.email,
+          actorRole: "ADMIN",
+          message: `Notifications en masse (${statusRaw}) : ${batch.sent} envoyées, ${batch.failed} échouées`,
+          meta: { emails: batch, bulk: true },
+        });
+      }
+    }
+
     revalidatePath(`/${locale}/admin/candidatures`);
     revalidatePath(`/${locale}/admin`);
   }

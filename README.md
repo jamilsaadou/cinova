@@ -46,7 +46,7 @@ L'application est disponible sur http://localhost:3000
 | Script | Rôle |
 |---|---|
 | `npm run dev` | Serveur de développement (démarre la base au préalable) |
-| `npm run build` | Build de production |
+| `npm run build` | Régénère le client Prisma puis lance le build de production |
 | `npm run db:start` / `db:stop` | Démarre / arrête le cluster PostgreSQL local |
 | `npm run db:status` | État du serveur |
 | `npm run db:psql` | Console SQL sur la base `cinova` |
@@ -88,9 +88,13 @@ Appliquer les migrations avant de redémarrer la nouvelle version :
 git pull --ff-only origin main
 npm ci
 npx prisma migrate deploy
-npx prisma generate
 npm run build
 ```
+
+`npm run build` régénère automatiquement le client Prisma via `prebuild` pour
+aligner les types sur le schéma récupéré par `git pull`. Cette génération ne
+modifie pas la base : `npx prisma migrate deploy` reste nécessaire pour y
+appliquer les migrations, notamment le rôle `AUDITOR` et le champ `User.isActive`.
 
 Redémarrer ensuite le service CINOVA avec le gestionnaire de processus du VPS.
 Les migrations ajoutent les thèmes et le profil auditeur sans supprimer les candidatures.

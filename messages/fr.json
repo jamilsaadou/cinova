@@ -58,7 +58,8 @@
     "journey": "Le parcours",
     "about": "À propos",
     "presentation": "Présentation",
-    "reglement": "Règlement"
+    "reglement": "Règlement",
+    "results": "Résultats"
   },
   "gallery": {
     "eyebrow": "Le terrain",
@@ -134,8 +135,8 @@
   },
   "challenges": {
     "eyebrow": "Les thématiques",
-    "title": "Neuf défis, trois retenus",
-    "subtitle": "Neuf défis sont soumis au comité technique du RECA, qui en retiendra trois au maximum pour cette édition. La fiabilité de l’information est un thème transversal à tous les défis.",
+    "title": "Cinq défis retenus",
+    "subtitle": "Le comité technique du RECA a retenu cinq défis pour cette édition, couvrant les deux dimensions du challenge : le numérique et les technologies agricoles innovantes.",
     "items": {
       "agroecology": {
         "title": "Agroécologie",
@@ -172,6 +173,10 @@
       "reliability": {
         "title": "Fiabilité de l’information",
         "description": "Thème transversal : vérifier les sources, actualiser les données et lutter contre les fausses informations pour des décisions agricoles éclairées."
+      },
+      "pastoral": {
+        "title": "Pastoralisme",
+        "description": "Informer les éleveurs en mobilité : pâturages, points d'eau, axes de transhumance et marchés à bétail."
       }
     }
   },
@@ -211,7 +216,8 @@
       "students": "Étudiants en informatique, agronomie, statistique, gestion",
       "startups": "Porteurs de solutions numériques, startups, incubés",
       "agronomists": "Agronomes, conseillers agricoles, techniciens des CRA",
-      "coops": "Représentants d'organisations de producteurs et de coopératives"
+      "coops": "Représentants d'organisations de producteurs et de coopératives",
+      "agritech": "Artisans et ateliers de fabrication du matériel agricole, techniciens"
     }
   },
   "jury": {
@@ -277,7 +283,8 @@
       "rules_required": "Vous devez accepter le règlement.",
       "email_taken": "Un compte existe déjà avec cet email.",
       "invalid_credentials": "Email ou mot de passe incorrect.",
-      "not_verified": "Votre email n'est pas encore confirmé. Vérifiez votre boîte de réception."
+      "not_verified": "Votre email n'est pas encore confirmé. Vérifiez votre boîte de réception.",
+      "too_many": "Trop de tentatives. Réessayez dans quelques minutes."
     },
     "register": {
       "title": "Créer un compte",
@@ -517,7 +524,10 @@
         "confirm": "Cochez la lecture du règlement et la confirmation.",
         "incomplete": "Complétez le nom du projet, le défi et au moins 2 membres.",
         "locked": "Candidature déjà déposée.",
-        "project_name_short": "Indiquez le nom du projet."
+        "project_name_short": "Indiquez le nom du projet.",
+        "closed": "Les candidatures sont closes.",
+        "not_open": "Les candidatures ne sont pas encore ouvertes.",
+        "quota": "Le quota de candidatures de votre région est atteint."
       }
     }
   },
@@ -661,7 +671,8 @@
     "count": "{n} enregistrements",
     "purge": "Purger",
     "confirm": "Confirmer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "eliminatory": "Éliminatoire"
   },
   "admin": {
     "menu": "Administration",
@@ -786,7 +797,8 @@
     "navUsers": "Gestion des utilisateurs",
     "auditorSpace": "Auditeur (lecture seule)",
     "unanswered": "Non renseigné",
-    "beneficiaryHint": "Nombre de candidatures par public visé, brouillons inclus. Plusieurs choix possibles : une candidature peut être comptée dans plusieurs catégories."
+    "beneficiaryHint": "Nombre de candidatures par public visé, brouillons inclus. Plusieurs choix possibles : une candidature peut être comptée dans plusieurs catégories.",
+    "quotaEnforce": "Bloquer le dépôt quand l'objectif régional est atteint (plafond dur)"
   },
   "juryAdmin": {
     "eyebrow": "Administration",
@@ -827,6 +839,29 @@
     "publishHint": "Les équipes cochées passent au statut Lauréate, les autres restent Finalistes. Cette action est visible par les candidats notifiés.",
     "publish": "Publier les résultats",
     "confirmPublish": "Confirmer la publication",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "eliminated": "Éliminée"
+  },
+  "resultats": {
+    "eyebrow": "Palmarès",
+    "title": "Résultats du challenge",
+    "subtitle": "Découvrez les équipes lauréates et finalistes par défi.",
+    "notYetTitle": "Résultats à venir",
+    "notYet": "Les résultats ne sont pas encore publiés. Revenez bientôt.",
+    "noChallenge": "Autres",
+    "winner": "Lauréate",
+    "finalist": "Finaliste",
+    "empty": "Aucun résultat à afficher."
+  },
+  "prizes": {
+    "title": "Prix spéciaux",
+    "hint": "Distinctions transversales, cumulables avec les défis.",
+    "items": {
+      "FRUGALITY": "Prix de la frugalité",
+      "GENDER": "Prix genre et inclusion",
+      "YOUTH": "Prix jeunesse et emploi rural",
+      "LANGUAGES": "Prix des langues nationales",
+      "AGRITECH": "Prix de la technologie agricole adaptée"
+    }
   }
 }

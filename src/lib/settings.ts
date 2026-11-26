@@ -29,3 +29,9 @@ export async function getQuotaTarget(): Promise<number> {
   const row = await prisma.setting.findUnique({ where: { key: "quota_region_target" } });
   return Math.max(0, Number(row?.value ?? 0) || 0);
 }
+
+// Le quota est-il un plafond dur (bloque le dépôt quand atteint) ?
+export async function getQuotaEnforce(): Promise<boolean> {
+  const row = await prisma.setting.findUnique({ where: { key: "quota_enforce" } });
+  return row?.value === "1";
+}

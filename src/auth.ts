@@ -5,7 +5,11 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { logEvent } from "@/lib/audit";
+import { checkRateLimit, rateLimit, clearRateLimit } from "@/lib/rate-limit";
 import type { UserRole } from "@prisma/client";
+
+// Anti brute-force : au plus 8 échecs par email sur 15 minutes.
+const LOGIN_LIMIT = { max: 8, windowMs: 15 * 60 * 1000 };
 
 const credentialsSchema = z.object({
   email: z.string().email(),
@@ -25,14 +29,31 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!parsed.success) return null;
 
         const email = parsed.data.email.toLowerCase();
+        const limitKey = `login:${email}`;
+
+        // Trop d'échecs récents : on refuse sans même interroger la base.
+        if (!checkRateLimit(limitKey, LOGIN_LIMIT).allowed) return null;
+
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user?.isActive || !user.passwordHash) return null;
+        if (!user?.isActive || !user.passwordHash) {
+          rateLimit(limitKey, LOGIN_LIMIT);
+          return null;
+        }
 
         const ok = await bcrypt.compare(parsed.data.password, user.passwordHash);
-        if (!ok) return null;
+        if (!ok) {
+          rateLimit(limitKey, LOGIN_LIMIT);
+          return null;
+        }
 
         // Interdit la connexion tant que l'email n'est pas vérifié.
-        if (!user.emailVerified) return null;
+        if (!user.emailVerified) {
+          rateLimit(limitKey, LOGIN_LIMIT);
+          return null;
+        }
+
+        // Succès : on remet le compteur à zéro.
+        clearRateLimit(limitKey);
 
         await logEvent({
           action: "LOGIN",

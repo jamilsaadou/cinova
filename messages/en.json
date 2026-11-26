@@ -58,7 +58,8 @@
     "journey": "The journey",
     "about": "About",
     "presentation": "Overview",
-    "reglement": "Rules"
+    "reglement": "Rules",
+    "results": "Results"
   },
   "gallery": {
     "eyebrow": "The field",
@@ -134,8 +135,8 @@
   },
   "challenges": {
     "eyebrow": "The themes",
-    "title": "Nine challenges, three selected",
-    "subtitle": "Nine challenges are submitted to RECA’s technical committee, which will retain at most three for this edition. Information reliability is a cross-cutting theme across all challenges.",
+    "title": "Five challenges selected",
+    "subtitle": "RECA's technical committee selected five challenges for this edition, spanning the two dimensions of the challenge: digital and innovative agricultural technologies.",
     "items": {
       "agroecology": {
         "title": "Agroecology",
@@ -172,6 +173,10 @@
       "reliability": {
         "title": "Information reliability",
         "description": "Cross-cutting theme: verify sources, keep data up to date and counter misinformation to support informed agricultural decisions."
+      },
+      "pastoral": {
+        "title": "Pastoralism",
+        "description": "Inform herders on the move: pastures, water points, transhumance routes and livestock markets."
       }
     }
   },
@@ -211,7 +216,8 @@
       "students": "Students in computing, agronomy, statistics, management",
       "startups": "Digital solution owners, startups, incubatees",
       "agronomists": "Agronomists, agricultural advisors, CRA technicians",
-      "coops": "Representatives of producer organizations and cooperatives"
+      "coops": "Representatives of producer organizations and cooperatives",
+      "agritech": "Artisans and workshops making agricultural equipment, technicians"
     }
   },
   "jury": {
@@ -277,7 +283,8 @@
       "rules_required": "You must accept the rules.",
       "email_taken": "An account already exists with this email.",
       "invalid_credentials": "Incorrect email or password.",
-      "not_verified": "Your email is not confirmed yet. Check your inbox."
+      "not_verified": "Your email is not confirmed yet. Check your inbox.",
+      "too_many": "Too many attempts. Try again in a few minutes."
     },
     "register": {
       "title": "Create account",
@@ -517,7 +524,10 @@
         "confirm": "Tick the rules confirmation and the final confirmation.",
         "incomplete": "Complete the project name, the challenge and at least 2 members.",
         "locked": "Application already submitted.",
-        "project_name_short": "Enter the project name."
+        "project_name_short": "Enter the project name.",
+        "closed": "Applications are closed.",
+        "not_open": "Applications are not open yet.",
+        "quota": "Your region's application quota has been reached."
       }
     }
   },
@@ -661,7 +671,8 @@
     "count": "{n} records",
     "purge": "Purge",
     "confirm": "Confirm",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "eliminatory": "Eliminatory"
   },
   "admin": {
     "menu": "Administration",
@@ -786,7 +797,8 @@
     "navUsers": "User management",
     "auditorSpace": "Auditor (read only)",
     "unanswered": "Not provided",
-    "beneficiaryHint": "Applications per target audience, including drafts. Multiple choices are allowed; one application can appear in several categories."
+    "beneficiaryHint": "Applications per target audience, including drafts. Multiple choices are allowed; one application can appear in several categories.",
+    "quotaEnforce": "Block submissions when the regional target is reached (hard cap)"
   },
   "juryAdmin": {
     "eyebrow": "Administration",
@@ -827,6 +839,29 @@
     "publishHint": "Checked teams become Winners, the others remain Finalists. This action is visible to notified candidates.",
     "publish": "Publish results",
     "confirmPublish": "Confirm publication",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "eliminated": "Eliminated"
+  },
+  "resultats": {
+    "eyebrow": "Results",
+    "title": "Challenge results",
+    "subtitle": "Discover the winning and finalist teams by challenge.",
+    "notYetTitle": "Results coming soon",
+    "notYet": "Results have not been published yet. Check back soon.",
+    "noChallenge": "Other",
+    "winner": "Winner",
+    "finalist": "Finalist",
+    "empty": "No results to display."
+  },
+  "prizes": {
+    "title": "Special prizes",
+    "hint": "Cross-cutting awards, combinable with the challenges.",
+    "items": {
+      "FRUGALITY": "Frugality prize",
+      "GENDER": "Gender & inclusion prize",
+      "YOUTH": "Youth & rural employment prize",
+      "LANGUAGES": "National languages prize",
+      "AGRITECH": "Adapted agricultural technology prize"
+    }
   }
 }

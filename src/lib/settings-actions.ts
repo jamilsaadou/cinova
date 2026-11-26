@@ -72,7 +72,9 @@ export async function saveQuotaAction(formData: FormData) {
   await requireAdmin();
   const locale = safeLocale(formData.get("locale"));
   const target = Math.max(0, Math.min(100000, Number(formData.get("target")) || 0));
+  const enforce = formData.get("enforce") === "on";
   await upsertSetting("quota_region_target", String(target));
+  await upsertSetting("quota_enforce", enforce ? "1" : "0");
   revalidatePath(`/${locale}/admin/parametres`);
   revalidatePath(`/${locale}/admin`);
   redirect(`/${locale}/admin/parametres?saved=quota`);
@@ -123,18 +125,19 @@ export async function saveCriterionAction(formData: FormData) {
   const weight = Math.max(0, Math.min(100, Number(formData.get("weight")) || 0));
   const maxScore = Math.max(1, Math.min(20, Number(formData.get("maxScore")) || 5));
   const isActive = formData.get("isActive") === "on";
+  const isEliminatory = formData.get("isEliminatory") === "on";
 
   if (!label) redirect(`/${locale}/admin/parametres`);
 
   if (id) {
     await prisma.criterion.update({
       where: { id },
-      data: { label, weight, maxScore, isActive },
+      data: { label, weight, maxScore, isActive, isEliminatory },
     });
   } else {
     const count = await prisma.criterion.count();
     await prisma.criterion.create({
-      data: { code, label, weight, maxScore, isActive, order: count + 1 },
+      data: { code, label, weight, maxScore, isActive, isEliminatory, order: count + 1 },
     });
   }
   revalidatePath(`/${locale}/admin/parametres`);
