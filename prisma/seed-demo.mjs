@@ -13,8 +13,12 @@
 
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const prisma = new PrismaClient();
+const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "demo-assets");
 
 const DEMO_DOMAIN = "demo.cinova.test";
 const DEMO_PASSWORD = "Cinova2026!";
@@ -141,6 +145,21 @@ const PROJECTS = [
   },
 
   // ───────── FERTILITÉ DES SOLS ─────────
+  {
+    code: "SOIL", status: "WINNER", track: "CREATION", region: "TILLABERI", prizes: "AGRITECH",
+    name: "AgriDrone Niger — Télédétection des rendements",
+    leader: { gender: "MALE", name: "Mahamane Lawali", org: "Centre de télédétection appliquée, Niamey" },
+    problem: "Les coopératives rizicoles et les services agricoles de la vallée du fleuve Niger (Tillabéri) n'ont pas de vision précise de l'état de leurs parcelles. Les zones à faible rendement, les poches de stress hydrique et les terres en voie de dégradation ne sont repérées que tardivement, lorsque les pertes sont déjà installées.",
+    solution: "AgriDrone Niger combine des survols par drone et l'imagerie satellitaire (indice de végétation NDVI) pour produire des cartes de rendement — zones à rendement élevé, moyen et faible — et de productivité des terres. Une plateforme cartographique superpose ces couches à la localisation des coopératives et des magasins de stockage, afin de cibler les interventions (fumure, irrigation, récupération des sols) parcelle par parcelle.",
+    beneficiaries: "producteurs,cooperatives,agents-cra,communes",
+    motivation: "Mettre la télédétection au service du dernier kilomètre : des cartes lisibles qui disent au producteur et au conseiller où agir en priorité.",
+    otherInfo: "Démonstration sur des périmètres rizicoles de la vallée du fleuve Niger : zonage des rendements par drone, cartes NDVI et suivi de la dynamique de productivité des terres.",
+    attachments: [
+      { file: "drone-yield-map.webp", filename: "cartographie-rendements-drone.webp", mimeType: "image/webp" },
+      { file: "plateforme-sig-ndvi.png", filename: "plateforme-sig-ndvi.png", mimeType: "image/png" },
+      { file: "productivite-des-terres.webp", filename: "dynamique-productivite-terres.webp", mimeType: "image/webp" },
+    ],
+  },
   {
     code: "SOIL", status: "WINNER", track: "CREATION", region: "DOSSO", prizes: "AGRITECH,YOUTH",
     name: "Kasa Lafiya — Diagnostic de fertilité",
@@ -344,6 +363,7 @@ async function main() {
   const pick = (pool) => pool[nameIdx % pool.length];
   let seq = 0;
   let evalCount = 0;
+  let attachCount = 0;
   let eliminatedDone = false;
   let vetoDone = false;
 
@@ -400,6 +420,21 @@ async function main() {
       },
     });
 
+    // Pièces jointes (captures / cartes) lues depuis prisma/demo-assets.
+    if (proj.attachments?.length) {
+      for (const a of proj.attachments) {
+        try {
+          const data = fs.readFileSync(path.join(ASSETS, a.file));
+          await prisma.attachment.create({
+            data: { teamId: team.id, filename: a.filename, mimeType: a.mimeType, size: data.length, data },
+          });
+          attachCount++;
+        } catch {
+          console.warn(`Pièce jointe introuvable, ignorée : ${a.file}`);
+        }
+      }
+    }
+
     if (!isEvaluated) continue;
 
     const subset = proj.status === "PRESELECTED" ? juryUsers.slice(0, 3) : juryUsers;
@@ -434,6 +469,7 @@ async function main() {
   const teamsTotal = await prisma.team.count({ where: { leader: { email: { endsWith: `@${DEMO_DOMAIN}` } } } });
   console.log(`Candidatures de démo créées : ${teamsTotal}`);
   console.log(`Évaluations jury créées : ${evalCount}`);
+  console.log(`Pièces jointes ajoutées : ${attachCount}`);
   console.log("");
   console.log("Comptes de démo (mot de passe commun) :");
   console.log(`  Mot de passe : ${DEMO_PASSWORD}`);
