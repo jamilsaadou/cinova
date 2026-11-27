@@ -18,6 +18,8 @@
     "db:generate": "prisma generate",
     "reglement:pdf": ".venv/bin/python scripts/build-reglement-pdf.py",
     "db:seed": "node --env-file-if-exists=.env prisma/seed.mjs",
+    "db:seed-demo": "node --env-file-if-exists=.env prisma/seed-demo.mjs",
+    "db:seed-demo:clean": "node --env-file-if-exists=.env prisma/seed-demo.mjs clean",
     "admin:create": "node --env-file-if-exists=.env scripts/create-admin.mjs"
   },
   "dependencies": {
