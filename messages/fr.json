@@ -25,7 +25,27 @@
       "missing": "Utilisateur introuvable.",
       "duplicate": "Cette adresse email est déjà utilisée.",
       "failed": "Enregistrement impossible. Réessayez."
-    }
+    },
+    "colStatus": "Statut",
+    "colProfile": "Profil",
+    "statusActive": "Actif",
+    "statusInactive": "Inactif",
+    "details": "Détails",
+    "close": "Fermer",
+    "newUser": "Nouvel utilisateur",
+    "detailsTitle": "Détails de l’utilisateur",
+    "edit": "Modifier le profil",
+    "phone": "Téléphone",
+    "organization": "Organisation",
+    "regionLabel": "Région",
+    "genderLabel": "Genre",
+    "college": "Collège du jury",
+    "collegeTECHNICAL": "Collège technique",
+    "collegePRODUCERS": "Collège des producteurs",
+    "createdAt": "Inscrit le",
+    "teamsLed": "Équipes dirigées",
+    "notProvided": "Non renseigné",
+    "selfLocked": "Vous ne pouvez pas modifier votre propre rôle ou accès."
   },
   "files": {
     "open": "Ouvrir",

@@ -25,7 +25,27 @@
       "missing": "Ba a sami mai amfani ba.",
       "duplicate": "Ana amfani da wannan imel.",
       "failed": "Ba a iya ajiyewa ba. Sake gwadawa."
-    }
+    },
+    "colStatus": "Matsayi",
+    "colProfile": "Bayani",
+    "statusActive": "Mai aiki",
+    "statusInactive": "Ba ya aiki",
+    "details": "Cikakken bayani",
+    "close": "Rufe",
+    "newUser": "Sabon mai amfani",
+    "detailsTitle": "Cikakken bayanin mai amfani",
+    "edit": "Gyara bayani",
+    "phone": "Waya",
+    "organization": "Kungiya",
+    "regionLabel": "Yanki",
+    "genderLabel": "Jinsi",
+    "college": "Kwalejin alkalai",
+    "collegeTECHNICAL": "Kwalejin fasaha",
+    "collegePRODUCERS": "Kwalejin manoma",
+    "createdAt": "An yi rajista a",
+    "teamsLed": "Kungiyoyin da ake jagoranta",
+    "notProvided": "Babu bayani",
+    "selfLocked": "Ba za ka iya canza matsayinka ko izininka ba."
   },
   "files": {
     "open": "Buɗe",

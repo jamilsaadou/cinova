@@ -25,7 +25,27 @@
       "missing": "User not found.",
       "duplicate": "This email is already in use.",
       "failed": "Unable to save. Try again."
-    }
+    },
+    "colStatus": "Status",
+    "colProfile": "Profile",
+    "statusActive": "Active",
+    "statusInactive": "Inactive",
+    "details": "Details",
+    "close": "Close",
+    "newUser": "New user",
+    "detailsTitle": "User details",
+    "edit": "Edit profile",
+    "phone": "Phone",
+    "organization": "Organisation",
+    "regionLabel": "Region",
+    "genderLabel": "Gender",
+    "college": "Jury college",
+    "collegeTECHNICAL": "Technical college",
+    "collegePRODUCERS": "Producers college",
+    "createdAt": "Registered on",
+    "teamsLed": "Teams led",
+    "notProvided": "Not provided",
+    "selfLocked": "You cannot change your own role or access."
   },
   "files": {
     "open": "Open",
